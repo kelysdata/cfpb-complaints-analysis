@@ -1,13 +1,13 @@
 # Consumer Financial Complaints
 ## Compliance Risk & Trend Analysis
 
-**2025 | CFPB Consumer Complaint Database | Python Data Analytics Project**
+**2025 | CFPB Consumer Complaint Database | Python & Power BI Data Analytics Project**
 
 ## Project Overview
 
 This project analyzes 457,367 consumer financial complaints to identify complaint trends, potential compliance risk indicators, operational inefficiencies, and opportunities for improving consumer protection.
 
-Using Python, statistical analysis, and data visualization, the project transforms raw complaint data into actionable business insights and strategic recommendations.
+Using Python, statistical analysis, data visualization, and interactive Power BI reporting, the project transforms raw complaint data into actionable business insights and strategic recommendations.
 
 The analysis focuses on three financial product categories:
 
@@ -66,6 +66,9 @@ The dataset includes complaints received during 2025 across three selected finan
 - Matplotlib
 - Seaborn
 - Jupyter Notebook
+- Microsoft Power BI Desktop
+- Power Query (M)
+- DAX (Data Analysis Expressions)
 - Visual Studio Code
 - Git and GitHub
 
@@ -75,12 +78,16 @@ The dataset includes complaints received during 2025 across three selected finan
 cfpb-complaints-analysis/
 │
 ├── dashboard/
+│   ├── 01_executive_overview.png
+│   ├── 02_company_performance_analysis.png
+│   ├── CFPB_Complaints_Dashboard_2025.pbix
+│   └── CFPB_Complaints_Dashboard_2025.pdf
 ├── data/
 │   ├── raw/
 │   └── processed/
 ├── visualizations/
 ├── .gitignore
-├── 01_data_exploration.ipynb
+├── cfpb_complaints_analysis.ipynb
 ├── README.md
 └── requirements.txt
 ```
@@ -88,8 +95,7 @@ cfpb-complaints-analysis/
 Raw and processed datasets are stored locally
 and excluded from version control.
 
-The dashboard directory is reserved for
-future project expansion.
+The dashboard directory contains the interactive Power BI report, PDF export, and report screenshots. The PBIX file includes the imported analytical dataset.
 
 ## Analytical Methodology
 
@@ -106,6 +112,9 @@ data analytics workflow.
 | Data Visualization | Communicate analytical findings |
 | Business Insights | Develop strategic recommendations |
 | Final Validation | Verify dataset integrity |
+| Dataset Export | Export the cleaned dataset for Power BI |
+| Data Modeling | Configure data types in Power Query and create DAX measures |
+| Interactive Reporting | Build and test two Power BI report pages |
 
 ## Data Cleaning and Quality Assurance
 
@@ -151,7 +160,49 @@ statistical calculations, visualizations,
 and business recommendations are available
 in the project notebook:
 
-[View the Jupyter Notebook](01_data_exploration.ipynb)
+[View the Jupyter Notebook](cfpb_complaints_analysis.ipynb)
+
+## Interactive Power BI Dashboard
+
+The Python analysis was extended into a two-page interactive Power BI report using the same 457,367 cleaned complaint records. Power Query was used to configure data types and preserve the original UTC date and time values. DAX measures calculate complaint volume and response and relief rates dynamically.
+
+### Page 1 — Executive Overview
+
+Provides a high-level view of complaint trends, product distribution, common complaint issues, and consumer relief outcomes.
+
+- Four KPI cards: total complaints, timely response rate, monetary relief rate, and overall relief rate.
+- Monthly complaint trends.
+- Top 10 complaint issues.
+- Complaint volume by financial product.
+- Monetary and non-monetary relief by product.
+
+![Executive Overview](dashboard/01_executive_overview.png)
+
+### Page 2 — Company Performance Analysis
+
+Supports company-level benchmarking through complaint volume and response and relief metrics.
+
+- Company performance matrix with complaint counts and response and relief rates.
+- Top 10 companies by complaint volume.
+- Overall and monetary relief rates for the top 10 companies by complaint volume.
+
+![Company Performance Analysis](dashboard/02_company_performance_analysis.png)
+
+### Interactive Features
+
+- Date range, state, and financial product slicers on both pages.
+- Dynamic KPI measures and visual cross-filtering or highlighting.
+- Reset Filters buttons using Power BI bookmarks.
+- Validation of the imported record count against the Python dataset.
+
+Company comparisons reflect reported complaint outcomes, not market-share-adjusted performance or verified regulatory violations.
+
+### View or Download the Report
+
+- [View the dashboard PDF](dashboard/CFPB_Complaints_Dashboard_2025.pdf) — static preview of both pages.
+- [Download the Power BI report (.pbix)](dashboard/CFPB_Complaints_Dashboard_2025.pbix) — open in Power BI Desktop to explore the interactive report.
+
+The PDF and screenshots are static previews; scrolling and interactive filtering are available in the PBIX report.
 
 ## Key Findings and Data Visualizations
 
@@ -278,7 +329,6 @@ improvements rather than measured outcomes.
 
 ## Future Enhancements
 
-- Interactive Power BI dashboard.
 - Multi-year complaint trend analysis.
 - Population-adjusted complaint rates.
 - Natural Language Processing (NLP).
@@ -355,7 +405,7 @@ results from the original dataset.
 ### 3. Run the Analysis
 
 1. Open the project folder in Visual Studio Code.
-2. Open `01_data_exploration.ipynb`.
+2. Open `cfpb_complaints_analysis.ipynb`.
 3. Select the Python kernel associated with `.venv`.
 4. Select **Run All** to execute the notebook.
 
@@ -363,6 +413,15 @@ The notebook includes data preparation, feature
 engineering, exploratory data analysis,
 visualizations, business recommendations,
 and final data validation.
+
+### 4. Open or Refresh the Power BI Report
+
+1. Run the notebook to generate `data/processed/cfpb_cleaned_2025.csv`.
+2. Open `dashboard/CFPB_Complaints_Dashboard_2025.pbix` in Power BI Desktop.
+3. To refresh the report with a locally generated dataset, update the CSV source path in Power Query to point to your local processed file.
+4. Select **Close & Apply**, refresh the report, and verify the record count.
+
+The existing PBIX report can be explored using its imported data without refreshing the CSV source.
 
 ## Project Status
 
@@ -372,7 +431,9 @@ and final data validation.
 - Data visualizations: Completed.
 - Business recommendations: Completed.
 - Project documentation: Completed.
-- Power BI dashboard: Planned.
+- Power BI dashboard: Completed.
+- Dashboard interaction testing: Completed.
+- Dashboard PDF and screenshots: Completed.
 
 ## Author
 
